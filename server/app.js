@@ -1,0 +1,16 @@
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import authRoutes from './routes/authRoutes.js';
+import platformRoutes from './routes/platformRoutes.js';
+import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+const app=express();
+const __filename=fileURLToPath(import.meta.url); const __dirname=path.dirname(__filename);
+app.use(cors({origin:process.env.CLIENT_URL?.split(',')||true}));
+app.use(express.json({limit:'2mb'})); app.use(express.urlencoded({extended:true}));
+app.use('/uploads',express.static(path.join(__dirname,'uploads')));
+app.get('/api/health',(req,res)=>res.json({success:true,name:'DINEFLOW API',status:'healthy'}));
+app.use('/api/auth',authRoutes); app.use('/api',platformRoutes);
+app.use(notFound); app.use(errorHandler);
+export default app;
