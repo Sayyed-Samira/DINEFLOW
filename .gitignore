@@ -35,7 +35,6 @@ pids/
 .vite/
 .npm/
 .eslintcache
-
 # Other generated files
 .DS_Store
 *.tsbuildinfo
